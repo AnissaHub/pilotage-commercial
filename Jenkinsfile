@@ -1,4 +1,3 @@
-
 pipeline {
     agent any
 
@@ -10,10 +9,15 @@ pipeline {
             }
         }
 
-        stage('Source') {
+        stage('Dépendances') {
             steps {
-                git branch: 'main',
-                    url: 'https://github.com/AnissaHub/pilotage-commercial.git'
+                sh 'composer install --no-interaction --prefer-dist'
+            }
+        }
+
+        stage('Syntaxe PHP') {
+            steps {
+                sh 'find application -name "*.php" -print0 | xargs -0 -n1 php -l'
             }
         }
     }
