@@ -21,4 +21,8 @@ pipeline {
             }
         }
     }
+     post {
+        success { echo 'Build vert' }
+        failure { echo 'Build rouge : voir la console' }
+    }
 }
