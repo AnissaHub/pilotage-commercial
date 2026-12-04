@@ -3,7 +3,7 @@ pipeline {
     // Indique à Jenkins qu'il peut utiliser n'importe quel agent disponible
     agent any
 
-    // Définition des différentes étapes du pipeline
+    // Définition des diff étapes du pipeline
     stages {
 
         // Étape 1 : Vérification des versions des outils
