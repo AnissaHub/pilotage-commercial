@@ -1,7 +1,7 @@
 
 FROM php:8.2-apache
 
-# Installer les extensions PHP nécessaires
+# Installer les extensions PHP nécessaires.
 RUN docker-php-ext-install pdo pdo_mysql
 
 # Activer le module de réécriture Apache
