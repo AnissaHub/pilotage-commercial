@@ -29,17 +29,25 @@ pipeline {
             }
         }
 
-        sh '''
-    docker run --rm \
-        --network pilotage_commercial_default \
-        curlimages/curl:8.14.1 \
-        --retry 10 \
-        --retry-delay 3 \
-        --retry-connrefused \
-        -fsS http://pilotage_app_test/
+        stage('Test de la nouvelle image') {
+            steps {
+                sh 'docker rm -f pilotage_app_test || true'
 
-    echo "Test réussi : application accessible"
-'''
+                sh 'docker run -d --name pilotage_app_test --network pilotage_commercial_default -p 8082:80 pilotage-commercial:latest'
+
+                sh '''
+                    docker run --rm \
+                        --network pilotage_commercial_default \
+                        curlimages/curl:8.14.1 \
+                        --retry 10 \
+                        --retry-delay 3 \
+                        --retry-connrefused \
+                        -fsS http://pilotage_app_test/
+
+                    echo "Test réussi : application accessible"
+                '''
+            }
+        }
 
         stage('Déploiement') {
             steps {
