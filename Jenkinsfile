@@ -28,6 +28,15 @@ pipeline {
                 sh 'docker build -t pilotage-commercial .'
             }
         }
+
+        stage('Déploiement') {
+            steps {
+              sh 'docker rm -f pilotage_app_test || true'
+              sh 'docker rm -f pilotage_app || true'
+              sh 'docker run -d --restart unless-stopped --name pilotage_app --network pilotage_commercial_default -p 8081:80 pilotage-commercial:latest'
+            }
+        }    
+
     }
 
     post {
