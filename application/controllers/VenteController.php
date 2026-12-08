@@ -1,4 +1,3 @@
-
 <?php
 
 class VenteController extends Zend_Controller_Action
