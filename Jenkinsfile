@@ -29,26 +29,17 @@ pipeline {
             }
         }
 
-        stage('Test de la nouvelle image') {
-            steps {
-                sh 'docker rm -f pilotage_app_test || true'
+        sh '''
+    docker run --rm \
+        --network pilotage_commercial_default \
+        curlimages/curl:8.14.1 \
+        --retry 10 \
+        --retry-delay 3 \
+        --retry-connrefused \
+        -fsS http://pilotage_app_test/
 
-                sh 'docker run -d --name pilotage_app_test --network pilotage_commercial_default -p 8082:80 pilotage-commercial:latest'
-
-                sh '''
-                    for i in $(seq 1 10); do
-                        if curl -fsS http://localhost:8082/ > /dev/null; then
-                            echo "Test réussi : application accessible"
-                            exit 0
-                        fi
-                        sleep 3
-                    done
-
-                    echo "Échec : application inaccessible"
-                    exit 1
-                '''
-            }
-        }
+    echo "Test réussi : application accessible"
+'''
 
         stage('Déploiement') {
             steps {
