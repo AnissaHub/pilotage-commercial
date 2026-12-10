@@ -23,6 +23,11 @@ pipeline {
             }
         }
 
+        /*
+ * Étape de construction Docker
+ * Création de l'image de l'application
+ */
+
         stage('Construction Docker') {
             steps {
                 sh 'docker build -t pilotage-commercial .'
